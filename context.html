@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ancient Language Study App</title>
+    <style>
+        html, body {
+            font-family: Arial, sans-serif;
+            margin: 10px;
+            background-color: #bbbbbb;
+            height: 100%;
+        }
+        button, label {
+            border: none;
+            border-radius: 10px;
+            background-color: #eee;
+            padding: 5px;
+            font-size: small;
+        }
+        .text-container {
+            display: flex;
+            gap: 20px;
+            overflow: scroll;
+            height: 50%
+        }
+        .text-area {
+            width: 45%;
+        }
+        textarea {
+            resize: none;
+            background-color: #eee;
+            border-radius: 10px;
+            border: none;
+            padding: 5px;
+            font-size: 1.2em;
+        }
+        .word {
+            cursor: pointer;
+            padding: 2px;
+            margin: 2px;
+            font-size: 1.2em
+        }
+        .selected {
+            background-color: #eef;
+            border-bottom: 1px dashed #aaa;
+        }
+        .comment {
+            margin-top: 20px;
+            top: 60%;
+            position: absolute;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Context App</h1>
+
+    <div>
+        <label>Upload File<input style="display: none" type="file" id="fileInput" accept=".greek,.json"></label>
+        <button id="saveFile">Save File</button>
+        <button id="newFile">New File</button>
+        <button style="margin-left: 5%" id="add">Add Text</button>
+        <button id="addTrans">Add Translation</button>
+        <button id="editTrans">Edit Translation</button>
+        <button id="search" style="margin-left: 5%">Search Wiktionary</button>
+        <button id="search2">Search Perseus Library</button>
+    </div>
+
+    <div class="text-container">
+        <div class="text-area">
+            <h2>Original Text</h2>
+            <div id="originalText"></div>
+        </div>
+        <div class="text-area">
+            <h2>Translated Text</h2>
+            <div id="translatedText" style="white-space: pre-wrap; font-size: 1rem"></div>
+        </div>
+    </div>
+
+    <div class="comment">
+        <h2>Comments</h2>
+        <textarea id="commentText" rows="4" cols="50" spellcheck='false'></textarea>
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
